@@ -1,0 +1,5 @@
+packages:
+  - "Backend/api"
+  - "Backend/worker"
+  - "Backend/packages/*"
+  - "Frontend"

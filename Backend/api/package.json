@@ -1,0 +1,48 @@
+{
+  "name": "@recruit/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.777.0",
+    "@aws-sdk/s3-request-presigner": "^3.777.0",
+    "@clerk/express": "^1.4.0",
+    "@recruit/ai": "workspace:*",
+    "@recruit/db": "workspace:*",
+    "@recruit/shared": "workspace:*",
+    "@recruit/storage": "workspace:*",
+    "bullmq": "^5.49.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "ioredis": "^5.6.0",
+    "mongoose": "^8.13.2",
+    "multer": "^1.4.5-lts.2",
+    "pino": "^9.6.0",
+    "pino-http": "^10.4.0",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/multer": "^1.4.12",
+    "@types/swagger-ui-express": "^4.1.8",
+    "supertest": "^7.1.0",
+    "@types/supertest": "^6.0.3",
+    "jszip": "^3.10.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

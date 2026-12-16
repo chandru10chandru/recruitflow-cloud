@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-gray: #f4f6fa;
+  --color-ink: #0b1d3a;
+  --color-ink-muted: #475569;
+  --color-accent: #5b7cf0;
+  --color-signal: #2fe0d0;
+  --color-panel: #0e1f3d;
+}
+
+:root {
+  --surface-bg: #ffffff;
+  --surface-subtle: #f8fafc;
+  --surface-card: #ffffff;
+  --border-subtle: #e2e8f0;
+  --ink: #0b1d3a;
+  --ink-2: #1d2f4f;
+  --accent: #5b7cf0;
+  --dot: #2fe0d0;
+  --panel: #0e1f3d;
+  --panel-line: rgba(255, 255, 255, 0.12);
+  --gut: clamp(20px, 5.7vw, 82px);
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-bg);
+    color: var(--ink);
+  }
+  body {
+    @apply font-sans bg-white text-slate-900 antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* Landing page hero & scroll-reveal helpers */
+.atmo-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.pill-nav {
+  position: fixed;
+  z-index: 50;
+  top: 20px;
+  left: var(--gut);
+  right: var(--gut);
+  height: 60px;
+  border-radius: 999px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 22px;
+  box-shadow: 0 1px 0 rgba(11, 29, 58, 0.04), 0 10px 30px -18px rgba(11, 29, 58, 0.25);
+}
+
+.dot-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 46px 0 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.dot-cta .dot {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 10px rgba(47, 224, 208, 0.7);
+  transition: width 0.45s var(--ease), height 0.45s var(--ease), margin 0.45s var(--ease),
+    right 0.45s var(--ease), box-shadow 0.45s;
+  display: grid;
+  place-items: center;
+}
+
+.dot-cta .dot svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.3s 0.05s, transform 0.45s var(--ease);
+}
+
+.dot-cta:hover .dot {
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  right: 5px;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.dot-cta:hover .dot svg {
+  opacity: 1;
+  transform: none;
+}
+
+.dot-cta.lg {
+  height: 62px;
+  padding: 0 62px 0 28px;
+  font-size: 17px;
+}
+
+.dot-cta.lg .dot {
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  right: 24px;
+}
+
+.dot-cta.lg:hover .dot {
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  right: 7px;
+}
+
+.dot-cta.lg .dot svg {
+  width: 16px;
+  height: 16px;
+}
